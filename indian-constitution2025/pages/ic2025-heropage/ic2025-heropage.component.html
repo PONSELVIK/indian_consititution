@@ -1,0 +1,262 @@
+<div class="section">
+  <div class="overlay">
+    <div class="container">
+      <h1 class="display-1 fw-bold heading-text">76th INDIAN CONSTITUTION DAY QUIZ</h1>
+      <p class="lead">Join the celebration. Test your knowledge. Win ₹1,00,000 in prizes.</p>
+      <button class="cta-button">Register Now</button>
+    </div>
+  </div>
+  <div class="mx-auto">
+    <div class="row g-4 justify-content-center">
+
+      <!-- Card 1: Subject -->
+      <div class="col-md-4 col-sm-6">
+        <div class="info-card">
+          <i class="bi bi-book icon"></i>
+          <h5>பாடப்பகுதி</h5>
+          <p>இந்திய அரசியலமைப்பு<br>
+            <!-- <span class="english">Indian Constitution</span> -->
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2: Date & Time -->
+      <div class="col-md-4 col-sm-6">
+        <div class="info-card">
+          <i class="bi bi-calendar-event icon"></i>
+          <h5>தேர்வு தேதி</h5>
+          <p>26 நவம்பர் 2025<br>மாலை 6 மணி</p>
+        </div>
+      </div>
+
+      <!-- Card 3: Fee & Questions -->
+      <div class="col-md-4 col-sm-6">
+        <div class="info-card">
+          <i class="bi bi-currency-rupee icon"></i>
+          <h5>கட்டணம்</h5>
+          <p>பதிவு கட்டணம்: ₹200/-<br>
+            <!-- மொத்த கேள்விகள்: 50 -->
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 4: Prize Summary -->
+      <!-- <div class="col-md-4 col-sm-6">
+        <div class="info-card">
+          <i class="bi bi-trophy icon"></i>
+          <h5>பரிசுகள்</h5>
+          <p>மொத்த பரிசு தொகை<br><strong>₹1,00,000/-</strong></p>
+        </div>
+      </div> -->
+    </div>
+  </div>
+
+  <!-- Trigger Button -->
+  <div class="position-absolute top-0 end-0">
+    <ul class="list-unstyled m-0 p-0">
+      <li class="mb-2">
+        <button class="cta-button" (click)="openPrizeDetails()">
+          Price Details
+        </button>
+      </li>
+      <li>
+        <button class="cta-button" (click)="openExamDetails()">
+          Exam Details
+        </button>
+      </li>
+      <li>
+        <button class="cta-button" (click)="openInstruction()">
+          Instructions
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Modal -->
+
+  <div class="modal fade" id="prizeDetailsModal" tabindex="-1" aria-labelledby="prizeDetailsLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-gradient-tricolor text-white">
+          <h5 class="modal-title d-flex align-items-center">
+            <img src="assets/img/ic2025/Ashoka_Chakra.svg" alt="Ashoka Chakra" class="chakra-icon me-2">
+            {{ language === 'ta' ? 'பரிசுகள் விவரம்' : 'Prize List' }}
+          </h5>
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-sm btn-light" (click)="toggleLanguage()">
+              {{ language === 'ta' ? 'English' : 'தமிழ்' }}
+            </button>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+        </div>
+        <div class="modal-body tamil-font prize-modal-body">
+          <div class="text-center mb-3">
+            <img src="assets/img/ic2025/Ashoka_Chakra.svg" alt="Ashoka Chakra" class="chakra-icon-animated mb-2">
+            <h5 class="fw-bold text-warning"> பரிசுகள் பட்டியல்</h5>
+            <p class="text-muted">உங்கள் அறிவு வெற்றிக்கு வழிகாட்டும்!</p>
+          </div>
+
+          <ng-container *ngIf="language === 'ta'; else prizelist">
+            <ul class="instruction-list prize-list">
+              <li><span class="medal">🥇</span> <strong>முதல் பரிசு:</strong> ₹ 25,000/-</li>
+              <li><span class="medal">🥈</span> <strong>இரண்டாம் பரிசு:</strong> ₹ 15,000/-</li>
+              <li><span class="medal">🥉</span> <strong>மூன்றாம் பரிசு:</strong> ₹ 10,000/-</li>
+              <li><span class="medal">🏅</span> <strong>அடுத்து வரும் 50 போட்டியாளர்கள்:</strong> தலா ₹1000/-</li>
+            </ul>
+
+            <div class="text-center mt-4">
+              <p class="fw-bold text-success fs-5 shimmer">💰 மொத்த பரிசு தொகை: ₹ 1,00,000/-</p>
+            </div>
+          </ng-container>
+          <ng-template #prizelist>
+            <ul class="instruction-list prize-list">
+              <li><span class="medal">🥇</span> <strong>First Prize:</strong> ₹ 25,000/-</li>
+              <li><span class="medal">🥈</span> <strong>Second Prize:</strong> ₹ 15,000/-</li>
+              <li><span class="medal">🥉</span> <strong>Third Prize:</strong> ₹ 10,000/-</li>
+              <li><span class="medal">🏅</span> <strong>Next 50 participants:</strong> ₹ 1,000/- each</li>
+            </ul>
+
+            <div class="text-center mt-4">
+              <p class="fw-bold text-success fs-5 shimmer">💰 Total Prize Pool: ₹ 1,00,000/-</p>
+            </div>
+          </ng-template>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-success" data-bs-dismiss="modal">{{ language === 'ta' ?
+            'மூடவும்' : 'Close' }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="examDetailsModal" tabindex="-1" aria-labelledby="examDetailsLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-gradient-tricolor text-white">
+          <h5 class="modal-title d-flex align-items-center">
+            <img src="assets/img/ic2025/Ashoka_Chakra.svg" alt="Ashoka Chakra" class="chakra-icon me-2">
+            {{ language === 'ta' ? '76வது இந்திய அரசியலமைப்பு தின தேர்வுக்கான விதிமுறைகள்' : 'Instructions for Indian
+            Constitution Exam' }}
+          </h5>
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-sm btn-light" (click)="toggleLanguage()">
+              {{ language === 'ta' ? 'English' : 'தமிழ்' }}
+            </button>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="modal-body tamil-font">
+          <ng-container *ngIf="language === 'ta'; else examDetails">
+            <ol class="instruction-list">
+              <li>பங்கேற்பாளர்கள் 15 வயது பூர்த்தியடைந்தவர்களாக இருக்க வேண்டும்</li>
+              <li>பாடத்தொகுப்பு (PDF Material) Vidhvaa Careermate செயலியில் வழங்கப்படும்</li>
+              <li>மொத்தம் 50 கேள்விகள் பாடத்தொகுப்பிலிருந்து கேட்கப்படும்</li>
+              <li>தேர்வு 26-11-2025 மாலை 6 மணிக்கு தொடங்கும். நேரம் தவறினால் பங்கேற்க இயலாது</li>
+              <li>தரவரிசை பட்டியல் மற்றும் வெற்றியாளர்கள் Vidhvaa Careermate செயலியில் வெளியிடப்படும்</li>
+              <li>25-11-2025 மாலை 6 மணிக்கு “Model Exam” நடைபெறும். தவறாமல் கலந்து கொள்ளுங்கள்</li>
+              <li>மேற்கண்ட விதிமுறைகள் நிர்வாக நிபந்தனைகளுக்கு உட்பட்டவை</li>
+            </ol>
+          </ng-container>
+          <ng-template #examDetails>
+            <ol class="instruction-list">
+              <li>Participants must be at least 15 years old</li>
+              <li>Study material (PDF) will be provided in the Vidhvaa Careermate app</li>
+              <li>50 Questions will be asked from the Study Material. </li>
+              <li>The exam starts sharply at 06.00 PM on 26-11-2025. Candidates who enter after the
+                specified time, will not be able to attend the exam.</li>
+              <li>Once the exam is over, the rank list and the name list of the winners will be
+                published on the Vidhvaa Careermate app. </li>
+              <li>A “Model Exam” will be conducted on 25-11-2025 at 6-00 PM. Please attend the
+                exam without fail. Participating in the Model Exam will help you to clear all your
+                doubts regarding the exam and the technical issues of your mobile. </li>
+              <li>All the above instructions are subject to the terms and conditions of the
+                management.</li>
+            </ol>
+          </ng-template>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-success" data-bs-dismiss="modal">{{ language === 'ta' ?
+            'மூடவும்' : 'Close' }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="instructionModal" tabindex="-1" aria-labelledby="instructionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-gradient-tricolor text-white">
+          <img src="assets/img/ic2025/Ashoka_Chakra.svg" alt="Ashoka Chakra" class="chakra-icon me-2">
+          <h5 class="modal-title" id="examDetailsLabel">
+            {{ language === 'ta' ? 'தேர்வுக்கான பொது விதிமுறைகள்' : 'GENERAL EXAM INSTRUCTIONS: ' }}
+          </h5>
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-sm btn-light" (click)="toggleLanguage()">
+              {{ language === 'ta' ? 'English' : 'தமிழ்' }}
+            </button>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+        </div>
+        <div class="modal-body tamil-font">
+          <ng-container *ngIf="language === 'ta'; else instruction">
+            <ol class="instruction-list">
+              <li>தேர்வு VIDHVAA CAREERMATE செயலியில் மட்டுமே நடைபெறும்.</li>
+              <li>PLAY STORE / APP STORE - இல் செயலியை பதிவிறக்கம் செய்யவும்.</li>
+              <li>உங்கள் விவரங்களை செயலியில் பதிவு செய்யவும்.</li>
+              <li>இணையதளத்தில் பதிவு செய்திருந்தால், LIVE ONLINE EXAM சென்று REGISTER NUMBER மற்றும் M-PIN ஐ பதிவு
+                செய்யவும்.</li>
+              <li>பதிவு செய்யவில்லை எனில் LIVE ONLINE EXAM - இல் “76வது இந்திய அரசியலமைப்பு தின தேர்வை” SUBSCRIBE
+                செய்யவும்.</li>
+              <li>M-PIN மற்றும் REGISTER NUMBER ஐ SMS / Notification Box-இல் இருந்து பதிவு செய்து வைத்துக் கொள்ளவும்.
+              </li>
+              <li>தேர்வுக்கு முன் மொபைல் நெட்வொர்க்கை சரி பார்த்து, அழைப்புகளை தவிர்க்கவும்.</li>
+              <li>EXAM PANEL மாலை 05.30 மணிக்கு திறக்கப்படும். 15 நிமிடங்களுக்கு முன்னதாக நுழையவும்.</li>
+              <li>MPIN / Register Number பெறாதவர்கள் 9940872879 Whatsapp எண்ணை தொடர்பு கொள்ளவும்.</li>
+              <li>ஒவ்வொரு கேள்விக்கு 18, 24, 30 வினாடிகளில் பதிலளிக்க வேண்டும்.</li>
+              <li>நேரம் முடிந்த பிறகு அடுத்த கேள்விக்கு செல்ல முடியும்.</li>
+              <li>தேர்வு செய்த விடையை மாற்ற இயலாது.</li>
+              <li>முந்தைய / அடுத்த கேள்வியை பார்க்க இயலாது.</li>
+              <li>ஒரே மதிப்பெண்கள் பெறும் நபர்களுக்கு பதிலளித்த நேரத்தின் அடிப்படையில் தரவரிசை நிர்ணயம் செய்யப்படும்.
+              </li>
+            </ol>
+            <hr>
+            <p class="fw-bold">📞 Contact Us: +91 89258 86581, +91 80156 80384</p>
+          </ng-container>
+          <ng-template #instruction>
+            <ol class="instruction-list">
+              <li> The 76th Constitution Day Quiz is conducted only on the VIDHVAA Careermate mobile application.</li>
+              <li> Download the VIDHVAA CAREERMATE app from Play Store or App Store (iOS).</li>
+              <li> Enter your details and sign up in the VIDHVAA CAREERMATE app.</li>
+              <li> If you have already registered via the app or website, enter your M-PIN and REGISTER NUMBER in the
+                LIVE ONLINE EXAM section during the exam.</li>
+              <li> If you are new and haven’t registered, go to LIVE ONLINE EXAM on the app homepage and SUBSCRIBE to
+                the "76th Constitution Day Quiz".</li>
+              <li> Save your M-PIN and REGISTER NUMBER received via SMS or Notification Box.</li>
+              <li> Ensure your mobile internet connection is stable before the exam and avoid phone calls during the
+                exam.</li>
+              <li> The exam panel opens at 5:30 PM. Candidates are advised to enter the panel 15 minutes before the
+                exam starts.</li>
+              <li> If you haven’t received your M-PIN and Register Number, contact 9940872879 via WhatsApp.</li>
+              <li> Each question must be answered within the time limit of 18, 24, or 30 seconds.</li>
+              <li> You can proceed to the next question only after the current question’s time expires.</li>
+              <li> Once an option is selected, it cannot be changed.</li>
+              <li> You cannot view previous or upcoming questions while answering.</li>
+              <li> For participants with the same score, rankings will be determined based on response time.</li>
+            </ol>
+            <hr>
+            <p class="fw-bold text-success">📞 Contact Us: +91 89258 86581, +91 80156 80384</p>
+          </ng-template>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-success" data-bs-dismiss="modal"> {{ language === 'ta' ?
+            'மூடவும்' : 'Close' }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

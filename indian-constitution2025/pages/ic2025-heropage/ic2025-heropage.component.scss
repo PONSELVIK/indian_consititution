@@ -1,0 +1,285 @@
+.section {
+    background: url('../../../../../../../assets/img/ic2025/ic-hero.png') no-repeat center center;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: scroll; // Use 'fixed' only if you want parallax effect
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Merriweather', serif;
+    color: #fff;
+    padding: 0;
+    position: relative;
+}
+
+.overlay {
+    // background: rgba(0, 0, 0, 0.4);
+    padding: 4rem 4rem 4rem 7rem;
+    max-width: 50vw;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content: flex-start;
+    color: #fff;
+    margin-top: 2em;
+
+    .heading-text {
+        color: #f4e2ae;
+    }
+}
+
+.cta-button {
+    background-color: #ff6f00;
+    border: none;
+    padding: 0.8rem 2rem;
+    font-size: 1.2rem;
+    border-radius: 8px;
+    color: #fff;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+
+    &:hover {
+        background-color: #e65c00;
+        box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+    }
+}
+
+
+.info-card {
+    background: #104222;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s ease;
+    // border: 2px solid #ffe082;
+
+    &:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 6px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .icon {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        color: #f0a70a;
+    }
+
+    h5 {
+        font-weight: bold;
+        color: #ffe082;
+        font-size: 1.25rem;
+    }
+
+    p {
+        font-size: 1rem;
+        color: #fff;
+        margin-bottom: 0.5rem;
+    }
+
+    .english {
+        font-size: 0.9rem;
+        color: #ffe082;
+    }
+}
+
+.prize-table {
+    margin-top: 3rem;
+    background: url('/assets/parchment-bg.jpg') center/cover no-repeat;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+
+    h4 {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #6d4c41;
+        margin-bottom: 1rem;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 1rem;
+        background-color: rgba(255, 255, 255, 0.9);
+        border-radius: 8px;
+        overflow: hidden;
+
+        th {
+            background-color: #ffe082;
+            color: #4e342e;
+            font-weight: bold;
+            padding: 0.75rem;
+            text-align: center;
+        }
+
+        td {
+            padding: 0.75rem;
+            text-align: center;
+            color: #5d4037;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:last-child td {
+            font-weight: bold;
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+    }
+}
+
+.prize-details-section {
+    //   background: linear-gradient(to bottom, #fff8e1, #fbe9d2);
+    //   font-family: 'Merriweather', serif;
+    //   color: #4e342e;
+    position: relative;
+
+    .section-title {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #d84315;
+        border-bottom: 4px solid #ff6f00;
+        display: inline-block;
+        padding-bottom: 0.5rem;
+    }
+
+    .prize-table {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        font-size: 1rem;
+
+        th {
+            background-color: #ffe082;
+            color: #4e342e;
+            font-weight: bold;
+            padding: 0.75rem;
+            text-align: center;
+        }
+
+        td {
+            padding: 0.75rem;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .total-row {
+            background-color: #e8f5e9;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+    }
+
+    .tagline {
+        font-size: 1.1rem;
+        color: #2e7d32;
+        font-weight: 500;
+    }
+}
+
+
+
+.modal-content {
+    border-radius: 1rem;
+    box-shadow: 0 0 20px rgba(0, 128, 0, 0.3);
+}
+
+.modal-header {
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+}
+
+.modal-body ul {
+    padding-left: 1rem;
+    list-style: none;
+    color: #f0a70a;
+
+}
+
+.modal-body li {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #000;
+}
+
+.modal-body p {
+    color: #f0a70a;
+}
+
+.bg-gradient-tricolor {
+    background: linear-gradient(90deg, #ff9933, #ffffff, #138808);
+}
+
+
+
+.tamil-font {
+    font-family: 'Latha', 'Noto Sans Tamil', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.instruction-list {
+    padding-left: 1.2rem;
+    list-style-type: decimal;
+}
+
+.chakra-icon {
+    width: 32px;
+    height: 32px;
+    animation: rotateChakra 6s linear infinite;
+}
+
+@keyframes rotateChakra {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.prize-modal-body {
+  background: linear-gradient(to bottom, #fffbe6, #ffffff);
+  border-radius: 0.75rem;
+}
+
+.chakra-icon-animated {
+  width: 48px;
+  height: 48px;
+  animation: rotateChakra 6s linear infinite;
+}
+
+@keyframes rotateChakra {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.prize-list li {
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+  color: #333;
+}
+
+.medal {
+  font-size: 1.4rem;
+  margin-right: 0.5rem;
+}
+
+.shimmer {
+  background: linear-gradient(to right, #f0a70a, #ffd700, #f0a70a);
+  background-size: 200% auto;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
